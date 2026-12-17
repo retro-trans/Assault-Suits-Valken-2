@@ -1,5 +1,16 @@
 # Changelog — Assault Suits Valken 2 (PS1, SLPS-00854) English Translation
 
+## v0.8.0 (2026-12-17)
+
+### First Public Release (`SLPS-00854`)
+- Packaged the first public English translation patch (`AssaultSuitsValken2-English-v0.8.0.xdelta`, `37,147,889` bytes) covering all changes through `v0.2.14`:
+  - **100% script translation (`ELS.BIN`)**: all `3,217` unique strings (`6,236` occurrences across `340` script files), rebuilt in-place at `LBA 14984` (`4,360/4,360` sectors).
+  - **Pilot records (`PRM.BIN`) & EXE (`SLPS_008.54`)**: all `32` pilot records and both memory-card strings.
+  - **UI textures (`DATA.BIN`)**: all `4` Japanese UI `.TIM` textures (`DATA_0211`, `DATA_0569`, `DATA_0821`, `DATA_0839`) patched in-place.
+  - **FMV captions (`MOV1`–`MOV3`)**: all `26` stage-intro `.STR` FMVs (`2,979` burned-in caption frames) replaced in-place with centered English captions.
+  - **Dual-resolution `GPUSTAT`-aware VWF (`SLPS_008.54`)**: `1:1` native Fusion Pixel 12px in `320×240` Hangar/Title/Menus and crisp `2×` integer Fusion Pixel 12px in `512×240` Battle, with separate VRAM glyph cache keys, uniform kerning, real-time word-wrapping, and compact Battle line pitch.
+- Verified bit-exact `xdelta3` round-trip decode from `Assault Suits Valken 2 (Japan).bin` (`416,849,664` bytes, SHA-256 `49daf70182b06aae51d4f927bb2df4a1738e3fdbaffb4e8d67bbb20cc942cc76`) to `v0.8.0` (`416,849,664` bytes, SHA-256 `a36bd82a41d8d8b5ffd5e56464922bcc487b826fb9e26ffb677b1cb9159a5e56`).
+
 ## v0.2.14 (2026-12-16)
 
 ### Compact Vertical Line Pitch in `512×240` Battle (`SLPS_008.54`)
