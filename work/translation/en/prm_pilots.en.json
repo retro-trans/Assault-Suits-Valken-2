@@ -1,0 +1,258 @@
+[
+  {
+    "id": "P00",
+    "rec_idx": 0,
+    "indiv_file_idx": 610,
+    "first_en": "Tatsuya",
+    "last_en": "Uraga",
+    "max_bytes": 16
+  },
+  {
+    "id": "P01",
+    "rec_idx": 1,
+    "indiv_file_idx": 611,
+    "first_en": "Filtz",
+    "last_en": "de Laverdy",
+    "max_bytes": 16
+  },
+  {
+    "id": "P02",
+    "rec_idx": 2,
+    "indiv_file_idx": 612,
+    "first_en": "Stanley",
+    "last_en": "Ford",
+    "max_bytes": 16
+  },
+  {
+    "id": "P03",
+    "rec_idx": 3,
+    "indiv_file_idx": 613,
+    "first_en": "Berserker",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P04",
+    "rec_idx": 4,
+    "indiv_file_idx": 614,
+    "first_en": "Lina",
+    "last_en": "Raisen",
+    "max_bytes": 16
+  },
+  {
+    "id": "P05",
+    "rec_idx": 5,
+    "indiv_file_idx": 615,
+    "first_en": "Shina",
+    "last_en": "Ayase",
+    "max_bytes": 16
+  },
+  {
+    "id": "P06",
+    "rec_idx": 6,
+    "indiv_file_idx": 616,
+    "first_en": "Luce",
+    "last_en": "Ray",
+    "max_bytes": 16
+  },
+  {
+    "id": "P07",
+    "rec_idx": 7,
+    "indiv_file_idx": 617,
+    "first_en": "Berserker",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P08",
+    "rec_idx": 8,
+    "indiv_file_idx": 618,
+    "first_en": "Mira",
+    "last_en": "Refrain",
+    "max_bytes": 16
+  },
+  {
+    "id": "P09",
+    "rec_idx": 9,
+    "indiv_file_idx": 619,
+    "first_en": "Junfan",
+    "last_en": "Liu",
+    "max_bytes": 16
+  },
+  {
+    "id": "P10",
+    "rec_idx": 10,
+    "indiv_file_idx": 620,
+    "first_en": "Berserker",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P11",
+    "rec_idx": 11,
+    "indiv_file_idx": 621,
+    "first_en": "Cynthia",
+    "last_en": "Ehrenberg",
+    "max_bytes": 16
+  },
+  {
+    "id": "P12",
+    "rec_idx": 12,
+    "indiv_file_idx": 622,
+    "first_en": "Marvin",
+    "last_en": "Dixon",
+    "max_bytes": 16
+  },
+  {
+    "id": "P13",
+    "rec_idx": 13,
+    "indiv_file_idx": 623,
+    "first_en": "Marcos",
+    "last_en": "Diaz",
+    "max_bytes": 16
+  },
+  {
+    "id": "P14",
+    "rec_idx": 14,
+    "indiv_file_idx": 624,
+    "first_en": "Oliver",
+    "last_en": "Gilliatt",
+    "max_bytes": 16
+  },
+  {
+    "id": "P15",
+    "rec_idx": 15,
+    "indiv_file_idx": 625,
+    "first_en": "Jake",
+    "last_en": "Brain",
+    "max_bytes": 16
+  },
+  {
+    "id": "P16",
+    "rec_idx": 16,
+    "indiv_file_idx": 626,
+    "first_en": "Romberg",
+    "last_en": "V. Zarter",
+    "max_bytes": 16
+  },
+  {
+    "id": "P17",
+    "rec_idx": 17,
+    "indiv_file_idx": 627,
+    "first_en": "Lance",
+    "last_en": "Calzas",
+    "max_bytes": 16
+  },
+  {
+    "id": "P18",
+    "rec_idx": 18,
+    "indiv_file_idx": 628,
+    "first_en": "Gawain",
+    "last_en": "Baynard",
+    "max_bytes": 16
+  },
+  {
+    "id": "P19",
+    "rec_idx": 19,
+    "indiv_file_idx": 629,
+    "first_en": "Ceres",
+    "last_en": "Alceria",
+    "max_bytes": 16
+  },
+  {
+    "id": "P20",
+    "rec_idx": 20,
+    "indiv_file_idx": 630,
+    "first_en": "Dr.",
+    "last_en": "Kamimura",
+    "max_bytes": 16
+  },
+  {
+    "id": "P21",
+    "rec_idx": 21,
+    "indiv_file_idx": 631,
+    "first_en": "Garel",
+    "last_en": "Zerimkan",
+    "max_bytes": 16
+  },
+  {
+    "id": "P22",
+    "rec_idx": 22,
+    "indiv_file_idx": 632,
+    "first_en": "Exilis",
+    "last_en": "Camille",
+    "max_bytes": 16
+  },
+  {
+    "id": "P23",
+    "rec_idx": 23,
+    "indiv_file_idx": 633,
+    "first_en": "Mirdin",
+    "last_en": "Diserta",
+    "max_bytes": 16
+  },
+  {
+    "id": "P24",
+    "rec_idx": 24,
+    "indiv_file_idx": 634,
+    "first_en": "OPTOF",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P25",
+    "rec_idx": 25,
+    "indiv_file_idx": 635,
+    "first_en": "OPTOF",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P26",
+    "rec_idx": 26,
+    "indiv_file_idx": 636,
+    "first_en": "Invader",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P27",
+    "rec_idx": 27,
+    "indiv_file_idx": 637,
+    "first_en": "Invader",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P28",
+    "rec_idx": 28,
+    "indiv_file_idx": 638,
+    "first_en": "Invader",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P29",
+    "rec_idx": 29,
+    "indiv_file_idx": 639,
+    "first_en": "Invader Cmdr",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P30",
+    "rec_idx": 30,
+    "indiv_file_idx": 640,
+    "first_en": "Invader",
+    "last_en": "",
+    "max_bytes": 16
+  },
+  {
+    "id": "P31",
+    "rec_idx": 31,
+    "indiv_file_idx": 641,
+    "first_en": "Berserker",
+    "last_en": "",
+    "max_bytes": 16
+  }
+]

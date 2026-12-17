@@ -1,0 +1,36 @@
+# PS1 disc images & extracted source data (never commit Japanese scripts or ROMs)
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+work/source/
+work/output/
+work/emulator/
+tools/whisper/
+tools/jpsxdec/
+
+# Translation working files with Japanese text (commit only *.en.json via tools/strip_jp.py)
+work/translation/**/*.jp.json
+work/translation/**/*_work.json
+work/translation/**/*_jp.json
+work/translation/**/chunks/
+work/translation/**/raw/
+
+# Large unused CJK font variants (only fusion-pixel-12px-proportional-latin.ttf is used)
+work/ui/fonts/fusion-pixel/*-ja.ttf
+work/ui/fonts/fusion-pixel/*-ko.ttf
+work/ui/fonts/fusion-pixel/*-zh_*.ttf
+work/ui/fonts/fusion-pixel/*-10px-*.ttf
+
+# Build / tool logs & local test screenshots
+*.log
+work/ui/v022_ACT01_verified.png
+work/ui/fusion_pixel_preview.png
+
+# Python / OS noise
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

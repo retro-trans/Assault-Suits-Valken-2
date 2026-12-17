@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EXE00",
+    "vram": "0x80010E4C",
+    "offset": 3660,
+    "max_bytes": 64,
+    "en": "ASSAULT SUITS VALKEN 2 ACT"
+  },
+  {
+    "id": "EXE01",
+    "vram": "0x80010EB0",
+    "offset": 3760,
+    "max_bytes": 8,
+    "en": " SAVE"
+  }
+]
