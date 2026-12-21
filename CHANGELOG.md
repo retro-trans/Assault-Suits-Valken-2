@@ -1,5 +1,33 @@
 # Changelog — Assault Suits Valken 2 (PS1, SLPS-00854) English Translation
 
+## v0.8.4 (2026-12-21)
+
+### Press Circle to reveal dialogue
+- Circle replaces Square. The renderer consumes the Circle press for the current text run and leaves other pressed buttons intact. Normal typing speed is unchanged.
+- The hook uses eight additional stack bytes. Disc readback and 13 MIPS input and timing cases passed with glyph drawing stubbed. Full script input ordering and real hardware remain untested.
+
+## v0.8.3 (2026-12-21)
+
+### Press Square to reveal dialogue
+- Restored original typing speed and removed the v0.8.2 multiplier option. Tap Square on controller 1 during typing to show the remainder of the current text run. Use the usual advance button afterward.
+- The hook at `0x800391BC` reads the game's pressed edge at `0x800CFB32` and uses native zero delay for active style-0 auto-wrap text. Holding Square does not trigger another reveal. No stack expansion or script input changes.
+- Verified disc readback and ten MIPS cases using the game pad and timing routines with glyph drawing stubbed. In-game page boundaries, possible Square bindings and real PS1 frame load on long pages still need playtesting. Archived v0.8.2 as a verified xdelta.
+
+## v0.8.2 (2026-12-21)
+
+### Faster dialogue
+- Added `--dialogue-speed 1|2|3|4` to both `build_patch.py` and `patch_exe_only.py`. The local BIN/CUE uses the new default of 3. Use 1 for original timing. This is a build option.
+- Style-0 auto-wrap text can draw up to three printable characters per normal update. The hook at `0x80039664` returns through the original length check. It leaves control characters, suspended tasks, instant rendering and page input handling on their original paths.
+- The PS1 renderer uses eight extra stack bytes and code at `0x800875C0` in the unused font region. Isolated MIPS checks passed for all accelerated settings. In-game window classification, frame load and real hardware remain unverified.
+- Verified the v0.8.2 executable by disc readback and the v0.8.1 xdelta by SHA-256 round trip.
+
+## v0.8.1 (2026-12-21)
+
+### Fix Overlapping Battle MENU Rows (`SLPS_008.54`)
+- `HOOK_NEWLINE` (`0x80087710`) from v0.2.14 compacted the line pitch for **every** `512×240` window, which squashed the Battle command menu (`MOVE` / `COCKPIT` / `WAIT` / `SYSTEM` / `TURN END`) so the rows overlapped each other and the cursor highlight.
+- The compact `12 px` pitch now applies only to Style-0 auto-wrap dialogue windows (font style `0($a0) == 0` and auto-wrap `0x2F($a0) != 0`) in `512×240` Battle. Battle menus, HUD windows, and all `320×240` screens keep the original line spacing.
+- Built `valken2_en_v0.8.1.bin` / `.cue` via `tools/patch_exe_only.py`; v0.8.0 kept as `work/output/valken2_en_v0.8.0.xdelta`.
+
 ## v0.8.0 (2026-12-17)
 
 ### First Public Release (`SLPS-00854`)

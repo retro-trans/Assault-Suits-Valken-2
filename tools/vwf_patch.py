@@ -30,7 +30,7 @@ VWF_TBL_SHIP = 0x80087900       # 96 bytes (320x240 Ship/Title/Menu widths)
 HOOK_WIDTH_ADDR = 0x80087960    # 16 instructions (0x80087960..0x800879A0)
 HOOK_SPRITE_ADDR = 0x800879A0   # 16 instructions (0x800879A0..0x800879E0)
 HOOK_WORDWRAP = 0x80087640      # 48 instructions (0x80087640..0x80087700)
-HOOK_NEWLINE = 0x80087710       # 12 instructions (0x80087710..0x80087740)
+HOOK_NEWLINE = 0x80087710       # 17 instructions (0x80087710..0x80087754)
 HOOK_CACHE_KEY = 0x80087760     # 13 instructions (0x80087760..0x80087794)
 HOOK_CACHE_STORE = 0x800877A0   # 13 instructions (0x800877A0..0x800877D4)
 HOOK_RAST_ADDR = 0x800877E0     # 16 instructions (0x800877E0..0x80087820)
@@ -516,31 +516,74 @@ def apply_vwf_patch(exe_bytes: bytes):
     assert HOOK_WORDWRAP + len(hook_ww) * 4 <= HOOK_NEWLINE, "HOOK_WORDWRAP overflow!"
     struct.pack_into(f"<{len(hook_ww)}I", body, HOOK_WORDWRAP - BASE_ADDR, *hook_ww)
 
-    # 11. Compact vertical line pitch in 512x240 Battle (0x8003911C) so 5 lines
-    #     ([Speaker] + 4 body lines) fit cleanly inside the 63px-tall grey Battle box.
-    #     320x240 Ship/Hangar keeps the original 16px (12 + 4) line pitch untouched.
+    # 11. Compact vertical line pitch ONLY for Style-0 auto-wrap dialogue in 512x240 Battle
+    #     (0x8003911C) so 5 lines ([Speaker] + 4 body lines) fit inside the 63px Battle box
+    #     without affecting Battle MENU / HUD windows (style != 0 or auto_wrap == 0) or 320x240 Ship.
     p_nl = 0x8003911C - BASE_ADDR
     assert struct.unpack_from("<2I", body, p_nl) == (0x00651821, 0x00431021)
     struct.pack_into("<2I", body, p_nl, mips_j(HOOK_NEWLINE), NOP)
     hook_nl = [
-        mips_beq(V1, ZERO, 7),            # if blank line ($v1 == 0), keep $a1 -> [8] addu $v1, $v1, $a1
-        NOP,
-        mips_lui(T0, 0x1F80),
-        mips_lw(T0, T0, 0x1814),          # GPUSTAT
-        mips_lui(AT, 0x0004),             # bit 18 = 512x240 Battle
-        mips_and(T0, T0, AT),
-        mips_beq(T0, ZERO, 1),            # if 320x240 Ship -> keep $a1 (4px) -> [8]
-        NOP,
-        mips_addiu(A1, ZERO, 0),          # 512x240 Battle -> 0px extra (dy = 12px, 5 lines = 59px <= 63px!)
-        mips_addu(V1, V1, A1),            # [9] wait: adjust branch offsets below!
-        mips_j(0x80039124),
-        mips_addu(V0, V0, V1),
+        mips_beq(V1, ZERO, 13),           # [0]  blank line ($v1 == 0) -> [14] keep $a1
+        mips_lbu(T0, A0, 0),              # [1]  delay slot: font style 0($a0)
+        mips_lbu(T1, A0, 0x2F),           # [2]  auto_wrap flag 0x2f($a0) (load delay for $t0)
+        mips_bne(T0, ZERO, 10),           # [3]  style != 0 (Battle MENU/HUD!) -> [14] keep $a1
+        NOP,                              # [4]
+        mips_beq(T1, ZERO, 8),            # [5]  auto_wrap == 0 (non-dialogue!) -> [14] keep $a1
+        NOP,                              # [6]
+        mips_lui(T0, 0x1F80),             # [7]
+        mips_lw(T0, T0, 0x1814),          # [8]  GPUSTAT
+        mips_lui(AT, 0x0004),             # [9]  bit 18 = 512x240 Battle
+        mips_and(T0, T0, AT),             # [10]
+        mips_beq(T0, ZERO, 2),            # [11] 320x240 Ship -> [14] keep $a1
+        NOP,                              # [12]
+        mips_addiu(A1, ZERO, 0),          # [13] 512x240 Battle Style-0 dialogue -> dy = 12px
+        mips_addu(V1, V1, A1),            # [14]
+        mips_j(0x80039124),               # [15]
+        mips_addu(V0, V0, V1),            # [16]
     ]
-    # Exact indices: [0] beq(7->8? wait: [9] is addu $v1,$v1,$a1 -> 9-0-1=8; [6] beq -> 9-6-1=2!)
-    hook_nl[0] = mips_beq(V1, ZERO, 8)
-    hook_nl[6] = mips_beq(T0, ZERO, 2)
     assert HOOK_NEWLINE + len(hook_nl) * 4 <= HOOK_CACHE_KEY, "HOOK_NEWLINE overflow!"
     struct.pack_into(f"<{len(hook_nl)}I", body, HOOK_NEWLINE - BASE_ADDR, *hook_nl)
+
+    # Latch Circle for this renderer invocation. Consume only its pressed
+    # edge so a later script poll in the same update cannot advance too.
+    SP = 29
+    for addr, original, replacement in (
+        (0x80039130, 0x27BDFFD0, 0x27BDFFC8),  # reserve 8 more bytes
+        (0x80039198, NOP, 0xAFA00030),         # sw zero, 0x30(sp)
+        (0x800396E8, 0x27BD0030, 0x27BD0038),
+    ):
+        assert struct.unpack_from("<I", body, addr - BASE_ADDR)[0] == original
+        struct.pack_into("<I", body, addr - BASE_ADDR, replacement)
+    reveal = 0x800875C0
+    site = 0x800391BC - BASE_ADDR
+    assert struct.unpack_from("<2I", body, site) == (
+        mips_lbu(V1, S1, 0x1C), mips_lw(S4, S1, 0xC))
+    struct.pack_into("<2I", body, site, mips_j(reveal), mips_lw(S4, S1, 0xC))
+    hook = [
+        mips_lbu(T0, S1, 0),
+        mips_lbu(T1, S1, 0x2F),
+        mips_bne(T0, ZERO, 16),       # [2] normal delay -> [19]
+        mips_lbu(V1, S1, 0x1C),
+        mips_beq(T1, ZERO, 14),
+        mips_lw(T0, S6, 0x1C),
+        mips_beq(V1, ZERO, 12),       # already instant
+        mips_lw(T1, SP, 0x30),
+        mips_bne(T0, ZERO, 10),       # suspended
+        mips_lui(T0, 0x800D),
+        mips_bne(T1, ZERO, 7),        # latched -> [18]
+        mips_lhu(T1, T0, -0x4CE),     # P1 pressed, 0x800CFB32
+        NOP,
+        mips_andi(T2, T1, 0x20),
+        mips_beq(T2, ZERO, 4),
+        mips_andi(T1, T1, 0xFFDF),
+        mips_sh(T1, T0, -0x4CE),
+        mips_sh(T2, SP, 0x30),
+        mips_addiu(V1, ZERO, 0),
+        mips_j(0x800391C4),
+        NOP,
+    ]
+    assert reveal + len(hook) * 4 <= HOOK_WORDWRAP
+    struct.pack_into(f"<{len(hook)}I", body, reveal - BASE_ADDR, *hook)
 
     buf[EXE_HEADER:] = body
     return bytes(buf), {"ship": w_ship, "battle": w_battle}
@@ -561,7 +604,7 @@ def main():
     body = patched[EXE_HEADER:]
     for label, addr, cnt in [
         ("HOOK_WORDWRAP", HOOK_WORDWRAP, 48),
-        ("HOOK_NEWLINE", HOOK_NEWLINE, 12),
+        ("HOOK_NEWLINE", HOOK_NEWLINE, 17),
         ("HOOK_RAST_ADDR", HOOK_RAST_ADDR, 16),
         ("HOOK_CACHE_KEY", HOOK_CACHE_KEY, 13),
         ("HOOK_CACHE_STORE", HOOK_CACHE_STORE, 13),

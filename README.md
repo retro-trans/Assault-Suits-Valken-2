@@ -11,7 +11,7 @@ The initial English translation, dual-resolution VWF, UI textures, and stage-int
 
 ## Play it
 
-The latest release is **[v0.8.0](https://github.com/retro-trans/Assault-Suits-Valken-2/releases/tag/v0.8.0)** (first public release) for the Japanese PlayStation edition (**SLPS-00854**). It covers:
+The latest release is **[v0.8.4](https://github.com/retro-trans/Assault-Suits-Valken-2/releases/tag/v0.8.4)** for the Japanese PlayStation edition (**SLPS-00854**). It covers:
 
 - All **3,217** unique script strings (`6,236` occurrences across `340` script files in `ELS.BIN`, rebuilt 100% in-place at `LBA 14984`)
 - All **32** pilot records in `PRM.BIN` and both memory-card strings in `SLPS_008.54`
@@ -21,17 +21,22 @@ The latest release is **[v0.8.0](https://github.com/retro-trans/Assault-Suits-Va
 
 ### Apply
 
-Apply the `.xdelta` patch to your own Japanese BIN/CUE dump (`Assault Suits Valken 2 (Japan).bin`, `416,849,664` bytes, SHA-256 `49daf70182b06aae51d4f927bb2df4a1738e3fdbaffb4e8d67bbb20cc942cc76`) using [DeltaPatcher](https://github.com/marco-calautti/DeltaPatcher), [xdelta3](https://github.com/jmacd/xdelta), or [Retro Trans](https://github.com/retro-trans/retro-trans-tools) (manual xdelta tab; Automatic catalog registration pending):
+Press **Circle** while dialogue is typing to reveal the current text. Press again to continue.
+
+In [Retro Trans](https://github.com/retro-trans/retro-trans-tools), choose Automatic, refresh the catalog, select your original or English v0.8.0 BIN, then choose Latest and Original format.
+
+For manual installation, apply the full `.xdelta` patch to your own Japanese BIN/CUE dump (`Assault Suits Valken 2 (Japan).bin`, `416,849,664` bytes, SHA-256 `49daf70182b06aae51d4f927bb2df4a1738e3fdbaffb4e8d67bbb20cc942cc76`) using [DeltaPatcher](https://github.com/marco-calautti/DeltaPatcher), [xdelta3](https://github.com/jmacd/xdelta), or [Retro Trans](https://github.com/retro-trans/retro-trans-tools) (Apply xdelta):
 
 | Your disc image | Patch |
 | --- | --- |
-| Japanese Original (`SLPS-00854`) | `AssaultSuitsValken2-English-v0.8.0.xdelta` |
+| Japanese Original (`SLPS-00854`) | `AssaultSuitsValken2-English-v0.8.4.xdelta` |
+| English v0.8.0 BIN | `AssaultSuitsValken2-English-v0.8.0-to-v0.8.4.xdelta` |
 
 ```sh
-xdelta3 -d -s "Assault Suits Valken 2 (Japan).bin" AssaultSuitsValken2-English-v0.8.0.xdelta "Assault Suits Valken 2 (English v0.8.0).bin"
+xdelta3 -d -s "Assault Suits Valken 2 (Japan).bin" AssaultSuitsValken2-English-v0.8.4.xdelta "Assault Suits Valken 2 (English v0.8.4).bin"
 ```
 
-Point your `.cue` file at the patched `.bin` (or rename the patched `.bin` to match your `.cue`). Source and output checksums are in `README-v0.8.0.txt`, `SHA256SUMS.txt`, and `BUILD-MANIFEST.json`. A CHD must be unpacked to BIN/CUE first (`chdman extractcd`).
+Point your `.cue` file at the patched `.bin` (or rename the patched `.bin` to match your `.cue`). Source and output checksums are in `README-v0.8.4.txt`, `SHA256SUMS.txt`, and `BUILD-MANIFEST.json`. A CHD must be unpacked to BIN/CUE first (`chdman extractcd`).
 
 **Boot the patched image fresh and load an in-game memory-card save.** Emulator save states can retain the previous executable and VRAM cache.
 
